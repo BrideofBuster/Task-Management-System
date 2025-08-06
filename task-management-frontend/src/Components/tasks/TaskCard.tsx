@@ -13,14 +13,14 @@ const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedTask, setEditedTask] = useState<Task>({ ...task });
 
-  const handleStatusChange = (newStatus: 'TODO' | 'IN_PROGRESS' | 'DONE') => {
-    updateTask(task.id, { status: newStatus });
-  };
+const handleStatusChange = (newStatus: 'TODO' | 'IN_PROGRESS' | 'DONE') => {
+  updateTask(task.id, { ...task, status: newStatus });
+};
 
-  const handleSave = () => {
-    updateTask(task.id, editedTask);
-    setIsEditing(false);
-  };
+const handleSave = () => {
+  updateTask(task.id, editedTask); 
+  setIsEditing(false);
+};
 
   const assignee =
     users.find((user) => user.id === task.assigneeId)?.username || 'Unassigned';

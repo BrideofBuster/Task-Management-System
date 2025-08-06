@@ -21,19 +21,19 @@ namespace TaskManagementSystem.Controllers
                 _context = context;
             }
 
-            //[HttpGet]
-            //public async Task<IActionResult> GetTasks([FromQuery] string status, [FromQuery] int? assignee)
-            //{
-            //    var query = _context.Tasks.AsQueryable();
+        [HttpGet("GetTasksByStatus")]
+        public async Task<IActionResult> GetTasksByStatus([FromQuery] string status, [FromQuery] int? assignee)
+        {
+            var query = _context.Tasks.AsQueryable();
 
-            //    if (!string.IsNullOrEmpty(status))
-            //        query = query.Where(t => t.Status == "status");
+            if (!string.IsNullOrEmpty(status))
+                query = query.Where(t => t.Status == "status");
 
-            //    if (assignee.HasValue)
-            //        query = query.Where(t => t.AssigneeId == assignee.Value);
+            if (assignee.HasValue)
+                query = query.Where(t => t.AssigneeId == assignee.Value);
 
-            //    return Ok(await query.ToListAsync());
-            //}
+            return Ok(await query.ToListAsync());
+        }
         [HttpGet]
         public async Task<IActionResult> GetTasks()
         {
