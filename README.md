@@ -27,3 +27,6 @@ Installation & Setup
 Clone the Repository
 git clone https://github.com/BrideofBuster/Task-Management-System.git
 cd Task-Management-System
+
+Username admins@example.com
+Password:Pass@word1
